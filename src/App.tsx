@@ -1,12 +1,12 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { HashRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import {
   Archive, ArrowDownToLine, ArrowLeftRight, ArrowUpRight, Bell, BookOpen, Building2, CalendarDays,
   CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, FilePlus2, FileSearch, FileText,
   Filter, History, Home as HomeIcon, LogOut, Mail, Menu, MoreHorizontal, Pencil, Plus, RotateCcw, Search,
   Settings, ShieldCheck, Trash2, UserCircle2, Users, X, Eye, Clock3, AlertTriangle, Paperclip, Download, Moon, Sun, EyeOff, Lock, Loader2,
 } from 'lucide-react';
-import logo from '/assets/sonatrach-logo-.png';
+import logo from './assets/sonatrach-logo-.png';
 
 type PageKey = 'home' | 'incoming' | 'outgoing' | 'transmission' | 'search' | 'archive' | 'services' | 'users' | 'history' | 'settings';
 type TypeCourrier = 'Arrivée' | 'Départ';
@@ -62,12 +62,12 @@ const loadMails = (): MailItem[] => {
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="*" element={<ProtectedApp />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 
